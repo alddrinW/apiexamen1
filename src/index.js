@@ -2,7 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const estudiantesRouter = require('./routes/estudiantes');
-const pool = require('./config/db');
+const { pool, waitForDatabase } = require('./config/db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -34,11 +34,21 @@ app.get('/', async (req, res) => {
 // Rutas del CRUD
 app.use('/api/estudiantes', estudiantesRouter);
 
-// Iniciar servidor
-app.listen(PORT, () => {
-  console.log(`===============================================`);
-  console.log(`🚀 Servidor Express escuchando en puerto ${PORT}`);
-  console.log(`🌐 URL: http://localhost:${PORT}`);
-  console.log(`📚 Endpoints CRUD: http://localhost:${PORT}/api/estudiantes`);
-  console.log(`===============================================`);
-});
+// Iniciar servidor tras asegurar conexión con retry
+async function startServer() {
+  try {
+    await waitForDatabase(15, 3000);
+  } catch (err) {
+    console.warn('⚠️ La base de datos aún no responde, el servidor iniciará y reintentará en cada solicitud.');
+  }
+
+  app.listen(PORT, () => {
+    console.log(`===============================================`);
+    console.log(`🚀 Servidor Express escuchando en puerto ${PORT}`);
+    console.log(`🌐 URL: http://localhost:${PORT}`);
+    console.log(`📚 Endpoints CRUD: http://localhost:${PORT}/api/estudiantes`);
+    console.log(`===============================================`);
+  });
+}
+
+startServer();

@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const pool = require('../config/db');
+const { pool } = require('../config/db');
 
 // 1. Obtener todos los estudiantes (Consultar todos)
 router.get('/', async (req, res) => {

@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS escuela_db;
-USE escuela_db;
+CREATE DATABASE IF NOT EXISTS estudiantes_db;
+USE estudiantes_db;
 
 CREATE TABLE IF NOT EXISTS estudiantes (
   id INT AUTO_INCREMENT PRIMARY KEY,
