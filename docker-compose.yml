@@ -9,16 +9,13 @@ services:
       MYSQL_DATABASE: ${DB_NAME:-estudiantes_db}
       MYSQL_USER: ${DB_USER:-appuser}
       MYSQL_PASSWORD: ${DB_PASSWORD:-apppassword123}
-    # Eliminamos 'ports' y 'volumes' locales porque Azure no los soporta en Compose de esta forma
-    # La base de datos solo necesita comunicarse internamente con la API
 
   api:
-    # ¡AQUÍ VA TU IMAGEN REAL DE DOCKER HUB!
-    image: apiexamenacr.azurecr.io/apiexamen:v1 
+    image: apiexamenacr.azurecr.io/apiexamen:v1
     restart: always
     environment:
       PORT: 3000
-      WEBSITES_PORT: 3000 # Azure usa esta variable para saber a qué puerto enrutar el tráfico
+      WEBSITES_PORT: 3000
       DB_HOST: db
       DB_PORT: 3306
       DB_USER: ${DB_USER:-appuser}
