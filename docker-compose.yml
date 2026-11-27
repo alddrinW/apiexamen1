@@ -14,7 +14,7 @@ services:
 
   api:
     # ¡AQUÍ VA TU IMAGEN REAL DE DOCKER HUB!
-    image: alddrin/apiexamen:latest 
+    image: apiexamenacr.azurecr.io/apiexamen:v1 
     restart: always
     environment:
       PORT: 3000
