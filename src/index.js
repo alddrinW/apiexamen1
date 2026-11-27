@@ -42,7 +42,7 @@ async function startServer() {
     console.warn('⚠️ La base de datos aún no responde, el servidor iniciará y reintentará en cada solicitud.');
   }
 
-  app.listen(PORT, () => {
+  app.listen(PORT, '0.0.0.0', () => {
     console.log(`===============================================`);
     console.log(`🚀 Servidor Express escuchando en puerto ${PORT}`);
     console.log(`🌐 URL: http://localhost:${PORT}`);
