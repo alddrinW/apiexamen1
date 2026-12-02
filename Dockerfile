@@ -14,8 +14,8 @@ RUN npm ci --only=production || npm install --production
 COPY src/ ./src/
 COPY schema.sql ./
 
-# Exponer el puerto configurado (Azure App Service mapea el puerto automáticamente o usa WEBSITES_PORT=3000)
-EXPOSE 3000
+# Exponer el puerto 8080 (puerto estándar para Azure App Service)
+EXPOSE 8080
 
 # Variable de entorno para producción
 ENV NODE_ENV=production
