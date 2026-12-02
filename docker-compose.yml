@@ -11,7 +11,7 @@ services:
       MYSQL_PASSWORD: ${DB_PASSWORD:-apppassword123}
 
   api:
-    image: apiexamenacr.azurecr.io/apiexamen:v1
+    image: apiexamenacr.azurecr.io/apiexamen:v2
     restart: always
     environment:
       DB_HOST: db
